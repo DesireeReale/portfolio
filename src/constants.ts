@@ -160,6 +160,25 @@ export const PERSONAL_PROJECTS: Project[] = [
     whyInteresting: 'Un riassunto in un clic, gratis e con il controllo totale su dove finiscono i dati.'
   },
   {
+    id: 'voice-transcribe',
+    title: 'Trascrivi',
+    description: 'Estensione per Edge e Chrome che trascrive con un clic i messaggi vocali di WhatsApp Web, come fa l\'app sul telefono. Whisper gira direttamente nel browser: l\'audio non lascia il computer.',
+    image: '/card10.svg',
+    tags: ['Estensione Browser', 'Speech-to-Text', 'Privacy'],
+    tech: ['JavaScript', 'Manifest V3', 'Whisper', 'transformers.js', 'WebAssembly'],
+    link: '#',
+    features: [
+      'Pulsante Trascrivi sotto ogni vocale',
+      'Whisper small in locale, nessun servizio a pagamento',
+      'Modello scaricato una volta e tenuto in cache',
+      'Vocali lunghi divisi in blocchi da 30 secondi',
+      'Aspetto coerente con WhatsApp, tema chiaro e scuro'
+    ],
+    problem: 'WhatsApp trascrive i vocali nell\'app del telefono ma non su WhatsApp Web: al computer bisogna ascoltarli, anche quando non si può alzare il volume.',
+    solution: 'Un content script aggiunge il pulsante sotto ogni vocale e intercetta l\'audio quando WhatsApp lo carica. Un documento nascosto dell\'estensione lo decodifica a 16 kHz e lo trascrive in italiano con Whisper su WebAssembly, tramite transformers.js.',
+    whyInteresting: 'Trascrizione gratuita e privata: nessuna chiave API, nessun server, l\'audio resta sul PC.'
+  },
+  {
     id: 'github-radar',
     title: 'GitHub Radar',
     description: 'Script che legge i repository di tendenza su GitHub e chiede a un LLM di valutarli in base al mio profilo, con voto, riassunto e idee di progetti da costruirci sopra.',
